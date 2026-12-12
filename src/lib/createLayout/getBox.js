@@ -62,13 +62,13 @@ export default function getBox( type, data, initialY, parent ) {
 
   // append description, if available
   if( data.getComment() ) {
-    lines.push( ... layoutText({ text: data.getComment(), startY, boxWidth, boxCenter }) );
+    lines.push( ... layoutText({ text: data.getComment(), startY: startY - Cfg.layout.lineHeight, boxWidth, boxCenter }) );
     startY = lines[ lines.length - 1 ].y + Cfg.layout.lineHeight;
   }
 
   // if there's no description, remove the space again
   if( lines.length < 1 ) {
-    startY -= 0.5 * Cfg.layout.entity.header.height;
+    startY -= Cfg.layout.lineHeight;
   }
 
   // determine additional classnames
@@ -83,7 +83,7 @@ export default function getBox( type, data, initialY, parent ) {
     width:          boxWidth,
     y:              initialY,
     height:         startY - initialY,
-    descSeparator:  descSeparator,
+    descSeparator:  data.getComment() || data.getShortIri() ? descSeparator : 0,
     className:      `${type.toLowerCase().replace( /[^a-z]*/gi, '' )} ${className}`,
     texts: [
       // box header (type)

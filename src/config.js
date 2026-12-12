@@ -8,7 +8,7 @@ export default {
     margin:  10,
 
     // height of a line of text
-    lineHeight: 15,
+    lineHeight: 20,
 
     /** correction value for arrow tips */
     arrowCorr: 6,

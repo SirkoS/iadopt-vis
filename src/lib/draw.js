@@ -127,7 +127,7 @@ export default function draw( div, layout ) {
 
     // title
     if( titleTextsPositions.length ) {
-      const titleHeight = Math.max( ... titleTextsPositions ) - box.y - Cfg.layout.lineHeight;
+      const titleHeight = Math.max( ... titleTextsPositions ) - box.y - 0.5 * Cfg.layout.lineHeight;
       container.appendChild( createElement( 'rect', {
         x:      box.x,
         y:      box.y + Cfg.layout.entity.header.height,
