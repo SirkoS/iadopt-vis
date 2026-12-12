@@ -1,5 +1,5 @@
 import { assert, describe, inject, test } from 'vitest';
-import { server } from '@vitest/browser/context';
+import { server } from 'vitest/browser';
 
 import extract from '../src/lib/extract.js';
 import { getPNGBlob } from '../src/lib/export.js';

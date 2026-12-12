@@ -4,7 +4,7 @@ import { promises as Fs } from 'node:fs';
 
 // fetch ttl files
 const ttlFiles = {};
-for await (const file of Fs.glob( '**/*.ttl' ) ) {
+for await (const file of Fs.glob( '**/*.ttl', { exclude: ['node_modules/**'] } ) ) {
   ttlFiles[ file ] = await Fs.readFile( file, 'utf8' );
 }
 
@@ -13,13 +13,12 @@ export default defineConfig({
     projects: [
 
       {
+        extends: true,
         test:{
-          extends: true,
           name: 'browser',
           include: [
             'test/**/*.browser.{test,spec}.js',
           ],
-          enabled: true,
           browser: {
             enabled: true,
             provider: playwright(),
@@ -33,13 +32,12 @@ export default defineConfig({
       },
 
       {
+        extends: true,
         test:{
-          extends: true,
           name: 'node',
           include: [
             'test/**/*.unit.{test,spec}.js',
           ],
-          enabled: true,
           environment: 'node',
         }
       },

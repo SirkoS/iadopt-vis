@@ -1,9 +1,9 @@
-import { defineConfig } from "eslint/config";
-import jsdoc from "eslint-plugin-jsdoc";
+import { defineConfig } from 'eslint/config';
+import jsdoc from 'eslint-plugin-jsdoc';
 
 export default defineConfig([
   {
-    files: ["**/*.js"],
+    files: ['**/*.js'],
     plugins: {
       jsdoc: jsdoc,
     },
