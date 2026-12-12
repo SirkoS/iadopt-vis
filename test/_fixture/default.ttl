@@ -1,0 +1,54 @@
+@prefix ex: <http://example.org/iadopt/challenge/> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:someVar a iop:Variable ;
+    rdfs:label "some example variable" ;
+    rdfs:comment "used to illustrate the capabilities of the I-Adopt Visualizer" ;
+    iop:hasConstraint [
+      a iop:Constraint ;
+      rdfs:label "some constraint" ;
+      iop:constrains ex:Matrix
+    ], [
+      a iop:Constraint ;
+      rdfs:label "some more constraint" ;
+      iop:constrains ex:Matrix
+    ],[
+      a iop:Constraint ;
+      rdfs:label "other constraint" ;
+      iop:constrains ex:Matrix_SysB
+    ], [
+      a iop:Constraint ;
+      rdfs:label "one more constraint" ;
+      iop:constrains ex:StatMod
+    ] ;
+    iop:hasMatrix ex:Matrix ;
+    iop:hasObjectOfInterest ex:OoI ;
+    iop:hasStatisticalModifier ex:StatMod ;
+    iop:hasProperty ex:Prop .
+
+ex:Matrix
+    a iop:Entity, iop:System ;
+    rdfs:label "some asymmetric system" ;
+    iop:hasNumerator ex:Matrix_SysA;
+    iop:hasDenominator ex:Matrix_SysB.
+
+ex:OoI
+    a iop:Entity ;
+    rdfs:label "Object of Interest" .
+
+ex:StatMod
+    a iop:StatisticalModifier ;
+    rdfs:label "Statistical Modifier" .
+
+ex:Prop
+    a iop:Property ;
+    rdfs:label "Property" .
+
+ex:Matrix_SysA
+    a iop:Entity ;
+    rdfs:label "System Component A" .
+
+ex:Matrix_SysB
+    a iop:Entity ;
+    rdfs:label "System Component B" .

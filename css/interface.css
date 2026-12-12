@@ -40,7 +40,7 @@ button {
   left: -100;
 }
 
-#order {
+.option {
   display: inline-block;
   white-space: nowrap;
   padding: 0 1em;

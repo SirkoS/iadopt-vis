@@ -10,6 +10,12 @@ export default {
     // height of a line of text
     lineHeight: 15,
 
+    /** correction value for arrow tips */
+    arrowCorr: 6,
+
+    /** margin for cutouts in arrows */
+    arrowMargin: 3,
+
     // settings for a single box
     entity: {
 
@@ -38,7 +44,28 @@ export default {
       // minimal distance between text and the borders of the corresponding box
       minPadding: 20,
 
+    },
+
+    /** vertical layout */
+    vertical: {
+
+      /** margin on the left hand side */
+      leftMargin: 170,
+
+      /** relative margin on the left hand side for system components*/
+      leftMarginSys: 125,
+
+      /** margin on the right hand side */
+      rightMargin: 30,
+
+      /** horizontal distance with enough space to draw arrows */
+      midMargin: 105,
+
+      /** horizontal margin between arrow start/end and text */
+      horArrowMargin: 20,
+
     }
 
   },
+
 };

@@ -104,6 +104,15 @@ document.querySelector( '#export' )
     }
   });
 
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX Rendering Mode XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+
+document.querySelector( '#mode' )
+  .addEventListener( 'input', () => {
+
+    // trigger redraw
+    document.querySelector( '#visualize' ).click();
+
+  });
 
 /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX ORDER XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 
@@ -128,6 +137,7 @@ document.querySelector( '.orderDialog button' )
 
     // close dialog
     document.querySelector( '.orderDialog' ).classList.add( 'hidden' );
+
   });
 
 // drag & drop
@@ -140,10 +150,6 @@ for( const el of document.querySelectorAll( '.orderDialog .concept' ) ) {
 
 
 function dragEnd(e) {
-  // if( e.target.parentNode == draggedItem.parentNode ) {
-  //   console.log( e.target, draggedItem );
-  //   e.target.parentNode.insertBefore( draggedItem, e.target );
-  // }
   draggedItem = null;
 }
 

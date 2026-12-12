@@ -18,7 +18,7 @@ export default function draw( div, layout ) {
   // get the maximum y value for scaling
   const maxY = Math.max(
     // by boxes
-    Math.max( ... layout.boxes.map( (el) => el.y + el.height ) ),
+    Math.max( ... layout.boxes.map( (el) => el.y + el.height + (el.transform ? el.transform.y : 0) ) ),
     // by arrows
     Math.max( ... layout.arrows.flatMap( (a) => a.path.map( (p) => p.y ) ) )
   );
@@ -82,8 +82,8 @@ export default function draw( div, layout ) {
       // arrow cutout
       // (so text does not overlap with arrow stroke)
       arrowMask.appendChild( createElement( 'path', {
-        d: `M ${arr.x - 0.5*arr.dim.width},${arr.y - 0.5*arr.dim.height}
-          l 0,${arr.dim.height} ${arr.dim.width},0 0,-${arr.dim.height} Z`,
+        d: `M ${arr.x - 0.5*arr.dim.width - Cfg.layout.arrowMargin},${arr.y - 0.5*arr.dim.height - Cfg.layout.arrowMargin}
+          l 0,${arr.dim.height + 2 * Cfg.layout.arrowMargin} ${arr.dim.width + 2 * Cfg.layout.arrowMargin},0 0,-${arr.dim.height + 2 * Cfg.layout.arrowMargin} Z`,
         transform: arr.rotate ? `rotate( -90 ${arr.x} ${arr.y} )` : '',
       }));
 
@@ -103,6 +103,7 @@ export default function draw( div, layout ) {
     // structuring element
     const container = createElement( 'g', {
       class: box.className,
+      transform: `translate( ${ box.transform ? `${box.transform.x}, ${box.transform.y}` : '0, 0' } )`
     } );
 
     // memorize

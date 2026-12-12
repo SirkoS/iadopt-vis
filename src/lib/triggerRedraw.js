@@ -1,7 +1,7 @@
-import createLayout from './createLayout.js';
 import draw from './draw.js';
 import { state as STATE } from './editor/state';
 import addActions from './editor/addActions.js';
+import { getRenderer } from './triggerRedraw/getRendering.js';
 
 /**
  * trigger a (re)draw of the Variable visualization
@@ -16,6 +16,10 @@ export default async function triggerRedraw( variable ) {
 
   // get currently selected order
   const order = document.querySelector('#order input').value;
+
+  // rendering mode
+  const mode = document.querySelector('#mode').value;
+  const createLayout = await getRenderer( mode );
 
   // get SVG container
   const svg = document.querySelector( '#svg' );

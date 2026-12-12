@@ -1,6 +1,6 @@
 import { assert, describe, test } from 'vitest';
 
-import { layoutText } from '../src/lib/createLayout.js';
+import { layoutText } from '../src/lib/createLayout/getBox';
 
 describe( 'createLayout.layoutText', async () => {
 

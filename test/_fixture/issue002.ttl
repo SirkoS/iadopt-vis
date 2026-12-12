@@ -10,7 +10,10 @@ ex:issue002
     rdfs:label
         "Issue 002" ;
     rdfs:comment
-        "hasConstraint arrow pointing to wrong constraints (top and not bottom)" ;
+        """
+        hor: hasConstraint arrow pointing to wrong constraints (top and not bottom)
+        ver: overlapping boxes for Constrains
+        """ ;
     iop:hasObjectOfInterest
         ex:OoI ;
     iop:hasMatrix

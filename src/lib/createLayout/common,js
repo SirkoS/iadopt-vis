@@ -1,0 +1,12 @@
+/**
+ * labels for arrows connecting Variable and the direct properties
+ */
+export const ARROW_LABELS = {
+  'Property':             'hasProperty',
+  'Matrix':               'hasMatrix',
+  'ContextObject':        'hasContextObject',
+  'OoI':                  'hasObjectOfInterest',
+  'StatisticalModifier':  'hasStatisticalModifier',
+  'constrains':           'constrains',
+  'hasConstraint':        'hasConstraint',
+};

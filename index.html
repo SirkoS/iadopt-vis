@@ -36,8 +36,12 @@ ex:someVar a iop:Variable ;
     iop:hasConstraint [
       a iop:Constraint ;
       rdfs:label "some constraint" ;
-      iop:constrains ex:Matrix_SysA
+      iop:constrains ex:Matrix
     ], [
+      a iop:Constraint ;
+      rdfs:label "some more constraint" ;
+      iop:constrains ex:Matrix
+    ],[
       a iop:Constraint ;
       rdfs:label "other constraint" ;
       iop:constrains ex:Matrix_SysB
@@ -53,9 +57,9 @@ ex:someVar a iop:Variable ;
 
 ex:Matrix
     a iop:Entity, iop:System ;
-    rdfs:label "vegetation-soil system" ;
-    iop:hasSource ex:Matrix_SysA;
-    iop:hasTarget ex:Matrix_SysB.
+    rdfs:label "some asymmetric system" ;
+    iop:hasNumerator ex:Matrix_SysA;
+    iop:hasDenominator ex:Matrix_SysB.
 
 ex:OoI
     a iop:Entity ;
@@ -81,8 +85,18 @@ ex:Matrix_SysB
       </div>
     </div>
 
+    <div class="option" title="Mode of Visualization">
+      Rendermode:
+      <select id="mode"
+          class="form-select form-select-sm"
+          style="display: inline-block; width: auto; margin-left: 0.5em;"
+          aria-label="mode of Visualization">
+        <option value="hor" selected>horizontal</option>
+        <option value="ver">vertical</option>
+      </select>
+    </div>
 
-    <div id="order" title="Display order of components">
+    <div id="order" class="option" title="Display order of components">
       Order: <kbd>POMSC</kbd>
       <input type="hidden" value="POMSC" />
     </div>
@@ -104,7 +118,7 @@ ex:Matrix_SysB
     <div>
     </div>
     <div id="helper">
-      <svg><text></text></svg>
+      <svg><g><text></text></g></svg>
     </div>
   </div>
 

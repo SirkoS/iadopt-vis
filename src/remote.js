@@ -1,11 +1,11 @@
 import parseJSONLD from './model/parseJSONLD.js';
 import extract from './lib/extract.js';
-import createLayout from './lib/createLayout.js';
 import draw from './lib/draw.js';
 import { showError } from './ui/showError.js';
 
 import '../css/svg.css';
 import '../css/error.css';
+import { getRenderer } from './lib/triggerRedraw/getRendering.js';
 
 (async function(){
 
@@ -35,6 +35,10 @@ import '../css/error.css';
 
     // check for an order set
     const order = currentLocation.searchParams.has( 'order' ) && currentLocation.searchParams.get( 'order' );
+
+    // rendering mode
+    const mode = (currentLocation.searchParams.has( 'mode' ) && currentLocation.searchParams.get( 'mode' )) ?? 'hor';
+    const createLayout = await getRenderer( mode );
 
     // create the layout
     const layout = order ? await createLayout( data, order ) : await createLayout( data );

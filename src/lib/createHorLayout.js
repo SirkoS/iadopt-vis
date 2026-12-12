@@ -1,65 +1,13 @@
 import Cfg from '../config.js';
 import calcBoxWidth from './createLayout/equalWidth.js';
+import getBox from './createLayout/getBox.js';
+import getComponents from './createLayout/getComponents.js';
 import getTextDims from './createLayout/getTextDims.js';
-import splitText from './createLayout/splitText.js';
 import {
-  Concept, Constraint, Entity, Property, Variable,
+  Constraint, Entity, Property, Variable,
 } from '../model/models.js';
-
-// labels for arrows connecting Variable and the direct properties
-const ARROW_LABELS = {
-  'Property':             'hasProperty',
-  'Matrix':               'hasMatrix',
-  'ContextObject':        'hasContextObject',
-  'OoI':                  'hasObjectOfInterest',
-  'StatisticalModifier':  'hasStatisticalModifier',
-  'constrains':           'constrains',
-  'hasConstraint':        'hasConstraint',
-};
-
-
-/**
- * @typedef Layout
- * @property {Array.<Arrow>}  arrows
- * @property {Array.<Box>}    boxes
- */
-
-/**
- * @typedef Text
- *
- * @property {string}         className  CSS classes to be attached
- * @property {string}         [link]     URL to be linked to
- * @property {string}         text       text content
- * @property {number}         x          horizontal center
- * @property {number}         y          vertical center
- */
-
-/**
- * @typedef Box one box to be rendered, representing some component of the Variable
- *
- * @property {string}         className       CSS classes to be attached
- * @property {Concept}        comp            corresponding component
- * @property {number}         descSeparator   y-coordinate of separator between title and description
- * @property {number}         x               left coordinate of box
- * @property {number}         y               upper coordinate of box
- * @property {number}         width           width of box
- * @property {number}         height          height of box
- * @property {Array.<Text>}   texts           text elements of the box
- */
-
-/**
- * @typedef Arrow one arrow to be rendered
- *
- * @property {boolean}        hideHead        hide arrow head
- * @property {boolean}        rotate          rotate arrow label by 90 degree
- * @property {string}         [text]          label of arrow
- * @property {number}         x               left coordinate of label
- * @property {number}         y               upper coordinate of label
- * @property {string}         type            property this arrow belongs to
- * @property {Array<object>}  path            path description
- * @property {number}         path.x          x-coordinate of a point in the path
- * @property {number}         path.y          y-coordinate of a point in the path
- */
+import { ARROW_LABELS } from './createLayout/common,js';
+import getOrderedKeys from './createLayout/getOrderedKeys.js';
 
 
 /**
@@ -125,7 +73,7 @@ export default function createLayout( data, order = 'pomcs' ) {
 
       // create boxes
       const sysComponents = obj.getComponents();
-      const keys = Object.keys( sysComponents );
+      const keys = getOrderedKeys( sysComponents );
       for( const key of keys ) {
 
         for( const sysComp of sysComponents[ key ] ) {
@@ -301,174 +249,6 @@ export default function createLayout( data, order = 'pomcs' ) {
 }
 
 
-/**
- * gather the full layout-data for a box
- * @param   {string}    type        type of the box
- * @param   {Concept}   data        description
- * @param   {number}    initialY    starting y-coordinate for this level of boxes
- * @param   {Concept}   [parent]    parent; used for SystemComponents
- * @returns {object}                layout data
- */
-function getBox( type, data, initialY, parent ) {
-
-  // center of the box as point of alignment for texts
-  // default is based on entire width of visualization
-  const boxCenter = (data.x ?? Cfg.layout.margin)
-    + 0.5 * (data.width ?? (Cfg.layout.width - 2 * Cfg.layout.margin));
-
-  // width of the box is either given or uses all available space
-  const boxWidth = data.width ?? (Cfg.layout.width - 2 * Cfg.layout.margin);
-
-  // prepare description texts
-  const lines = [];
-  let startY = initialY + 1 * Cfg.layout.entity.header.height;
-
-  // append label as header
-  const headerLines = [];
-  if( !data.isBlank() || data.getLabel( true ) ) {
-
-    // add title
-    headerLines.push(
-      ... layoutText({ text: data.getLabel(), startY, boxWidth, boxCenter })
-        .map( (line) => ({
-          ... line,
-          className: 'title',
-          link: data.isBlank() || data.getShortIri() ? undefined : data.getIri(),
-        }))
-    );
-
-    // account for space
-    startY = headerLines[ headerLines.length - 1 ].y + Cfg.layout.lineHeight;
-
-  }
-
-  // append separator between header and remaining description
-  let descSeparator = startY;
-  startY += Cfg.layout.lineHeight;
-
-  // append prefixed IRI, if available
-  if( data.getShortIri() ) {
-    lines.push({
-      x: boxCenter,
-      y: startY,
-      text:       data.isBlank() ? '' : data.getShortIri(),
-      className:  'desc',
-      link:       data.getIri(),
-    });
-    startY += Cfg.layout.lineHeight;
-  }
-
-  // append description, if available
-  if( data.getComment() ) {
-    lines.push( ... layoutText({ text: data.getComment(), startY, boxWidth, boxCenter }) );
-    startY = lines[ lines.length - 1 ].y + Cfg.layout.lineHeight;
-  }
-
-  // if there's no description, remove the space again
-  if( lines.length < 1 ) {
-    startY -= 0.5 * Cfg.layout.entity.header.height;
-  }
-
-  // determine additional classnames
-  const className = parent
-    ? parent.getRole().toLocaleLowerCase()
-    : data.getRole().toLocaleLowerCase();
-
-  // base entry for the box
-  const box = {
-    comp:           data,
-    x:              data.x ?? Cfg.layout.margin,
-    width:          boxWidth,
-    y:              initialY,
-    height:         startY - initialY,
-    descSeparator:  descSeparator,
-    className:      `${type.toLowerCase().replace( /[^a-z]*/gi, '' )} ${className}`,
-    texts: [
-      // box header (type)
-      {
-        x: boxCenter,
-        y: initialY + Cfg.layout.entity.header.height * 0.5,
-        text: data.getClassLabel(),
-        className: 'type',
-      },
-      // box header (name of entity)
-      ... headerLines,
-      // description
-      ... lines
-    ],
-  };
-
-  // attach box to the actual entry
-  data.box = box;
-
-  return box;
-
-}
-
-
-/**
- * @typedef TextLineLayout
- * @property  {number}    x
- * @property  {number}    y
- * @property  {string}    text
- * @property  {string}    className
- */
-
-/**
- * return the proper layout for this text fragment,
- * possibly breaking it into multiple lines
- *
- * @param   {object}  p
- * @param   {string}  p.text
- * @param   {number}  p.startY
- * @param   {number}  p.boxWidth
- * @param   {number}  p.boxCenter
- * @returns {Array<TextLineLayout>}
- */
-export function layoutText({ text, startY, boxWidth, boxCenter }) {
-
-  /** @type {Array<TextLineLayout>} */
-  const lines = [];
-
-  // split description until it fits the box width
-  let commentWidth = getTextDims( text );
-  let comment = [ text ];
-  let newComment = [];
-  const maxWidth = boxWidth - 2 * Cfg.layout.entity.textMargin;
-  while( commentWidth.width > maxWidth ) {
-
-    // next split
-    newComment = splitText( text, comment.length + 1 );
-
-    // proceed if nothing changed anymore
-    if( newComment.length == comment.length ) {
-      break;
-    }
-    comment = newComment;
-
-    // max line length
-    commentWidth = comment.reduce( (max, el) => {
-      const dims = getTextDims( el );
-      return dims.width > max.width ? dims : max;
-    }, { width: 0 } );
-
-  }
-
-  // add all lines of the description
-  startY += Cfg.layout.lineHeight;
-  for( const line of comment ) {
-    lines.push({
-      x: boxCenter,
-      y: startY,
-      text:       line,
-      className:  'desc',
-    });
-    startY += Cfg.layout.lineHeight;
-  }
-
-  return lines;
-}
-
 
 /**
  *
@@ -578,44 +358,3 @@ function layoutConstraints(parent, result) {
 }
 
 
-
-/**
- * return the list of components in the requested order
- * @param   {Variable} data     Variable description
- * @param   {string}   order    order of components
- * @returns {Entity[]}
- */
-function getComponents( data, order ) {
-
-  const result = [];
-  for( const l of order.toLowerCase() ) {
-    switch( l ) {
-
-      case 'c':
-        result.push( ... data.getContextObjects() );
-        break;
-
-      case 'm':
-        result.push( data.getMatrix() );
-        break;
-
-      case 'o':
-        result.push( data.getObjectOfInterest() );
-        break;
-
-      case 'p':
-        result.push( data.getProperty() );
-        break;
-
-      case 's':
-        result.push( data.getStatisticalModifier() );
-        break;
-
-      default:
-        throw new Error( `Unknown order modifier "${l}"` );
-
-    }
-  }
-
-  return result. filter( (c) => c );
-}
