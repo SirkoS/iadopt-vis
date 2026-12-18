@@ -16,7 +16,6 @@ import { getRenderer } from './lib/triggerRedraw/getRendering.js';
     switch( true ) {
       case currentLocation.searchParams.has( 'jsonld' ):
         try {
-          // raw = JSON.parse( currentLocation.searchParams.get( 'jsonld' ) );
           raw = JSON.parse( currentLocation.searchParams.get( 'jsonld' ) );
         } catch {
           raw = JSON.parse( decodeURIComponent( currentLocation.searchParams.get( 'jsonld' ) ) );

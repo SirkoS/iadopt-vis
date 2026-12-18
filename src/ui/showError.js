@@ -28,19 +28,31 @@ export function showError( target, error, source, rdf ) {
 
   // add content
   head.innerHTML = `Error during ${source}` ;
-  if( source.toLowerCase() != 'rendering' ) {
-    body.innerHTML = error.message;
+
+  // show error message?
+  let errMsg;
+  switch( source.toLowerCase() ) {
+
+    case 'rendering':
+      errMsg = '';
+      break;
+
+    case 'parsing':
+    default:
+      body.innerHTML = error.message;
+
   }
 
-  // add link, if this is within our control
-  if( source.toLowerCase() == 'rendering' ) {
-    const RDFContent = encodeURIComponent( rdf );
-    const errorContent = encodeURIComponent( error.message );
-    const link = document.createElement( 'div' );
-    link.classList.add( 'link' );
-    link.innerHTML = `Please report the bug <a href="https://github.com/SirkoS/iadopt-vis/issues/new?template=bug_remote.yaml&src=${RDFContent}&what-happened=${errorContent}" target="blank">here</a>.`;
-    body.appendChild( link );
-  }
+  // add issue link, if this my be our fault
+  const issueURL = new URL( 'https://github.com/SirkoS/iadopt-vis/issues/new' );
+  issueURL.searchParams.set( 'template',      'bug_remote.yaml' );
+  issueURL.searchParams.set( 'src',           encodeURIComponent( rdf ) );
+  issueURL.searchParams.set( 'what-happened', encodeURIComponent( error.message ) );
+  const link = document.createElement( 'div' );
+  link.classList.add( 'link' );
+  link.innerHTML = `If you believe this is an issue on our end, <br>please report the bug <a href="${issueURL.toString()}" target="blank">here</a>.`;
+  box.appendChild( link );
+
 
   // render
   cont.appendChild( box );
