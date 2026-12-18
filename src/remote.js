@@ -15,11 +15,20 @@ import { getRenderer } from './lib/triggerRedraw/getRendering.js';
   try {
     switch( true ) {
       case currentLocation.searchParams.has( 'jsonld' ):
-        raw = JSON.parse( decodeURI( currentLocation.searchParams.get( 'jsonld' ) ) );
+        try {
+          // raw = JSON.parse( currentLocation.searchParams.get( 'jsonld' ) );
+          raw = JSON.parse( currentLocation.searchParams.get( 'jsonld' ) );
+        } catch {
+          raw = JSON.parse( decodeURIComponent( currentLocation.searchParams.get( 'jsonld' ) ) );
+        }
         data = parseJSONLD( raw );
         break;
       case currentLocation.searchParams.has( 'ttl' ):
-        raw = decodeURI( currentLocation.searchParams.get( 'ttl' ) );
+        try {
+          raw = JSON.parse( currentLocation.searchParams.get( 'ttl' ) );
+        } catch {
+          raw = JSON.parse( decodeURIComponent( currentLocation.searchParams.get( 'ttl' ) ) );
+        }
         data = await extract( raw );
         data = data[0];
         break;
